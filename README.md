@@ -52,15 +52,17 @@ pi install git:github.com/recoilme/pi-voice-ru
 
 ## Скорость и качество
 
-M4 Pro, Metal, `transcribe-cpp` 0.6.0: 18,34 с аудио → 178 мс (RTF 0.010), 2,83 с → 19 мс, загрузка модели ~44 мс. Модель грузится заранее, первое нажатие за загрузку не платит.
+M4 Pro, Metal, `transcribe-cpp` 0.6.0: 18,34 с аудио → 178 мс (RTF 0.010), 2,83 с → 19 мс, загрузка модели ~44 мс. Модель грузится заранее, первое нажатие за загрузку не платит. Цифры — с M4 Pro; на другом железе другой бэкенд и другие числа.
 
 Кванты на GigaAM не влияют: Q4_K_M, Q6_K, Q8_0 и F16 дают побуквенно одинаковый текст — F16 за +213 МБ смысла не имеет. Файнтюн лучше базы на терминах: «Cursor», «Claude Code», «Triton», «H100» распознаются, база слышит «курсер» и «клод коут».
 
 ## Ограничения
 
 - Только русский. Слова вроде Kubernetes/Docker иногда пишутся русскими буквами.
-- Только Apple Silicon: `transcribe-cpp` привозит бинарник через optionalDependencies.
-- Микрофон: System Settings → Privacy & Security → Microphone.
+- Не только мак: готовые бинарники есть под macOS (arm64 — Metal, x64 — CPU), Linux x64/arm64 и Windows x64. Сборки `transcribe-cpp` для Windows ARM64 нет.
+- Linux/Windows: без Vulkan модель считает на CPU, медленнее. Windows x64 — нужен Microsoft Visual C++ 2015–2022 Redistributable версии 14.40+.
+- Микрофон: разрешение выдаётся один раз (на macOS — System Settings → Privacy & Security → Microphone).
+- `npm run smoke` без аргумента синтезирует фразу через `say` — это только macOS; с файлом нужен `ffmpeg`.
 
 ## Проверка
 
