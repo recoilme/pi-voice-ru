@@ -1,14 +1,13 @@
 {
   "name": "pi-voice-ru",
   "version": "0.1.0",
-  "description": "Russian voice dictation for pi on a local GigaAM GGUF model",
+  "description": "Диктовка для pi: ввод на русском с учётом IT-терминов",
   "repository": {
     "type": "git",
     "url": "https://github.com/recoilme/pi-voice-ru.git"
   },
   "type": "module",
   "license": "MIT",
-  "private": true,
   "keywords": [
     "pi-package",
     "pi-extension",
@@ -46,5 +45,9 @@
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
     "@earendil-works/pi-tui": "*"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   }
 }
