@@ -1,0 +1,50 @@
+{
+  "name": "pi-voice-ru",
+  "version": "0.1.0",
+  "description": "Russian voice dictation for pi on a local GigaAM GGUF model",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/recoilme/pi-voice-ru.git"
+  },
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "voice",
+    "dictation",
+    "gigaam",
+    "speech-to-text"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "extensions/",
+    "scripts/",
+    "README.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/voice-ru.ts"
+    ]
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@handy-computer/recorder": "0.1.0",
+    "transcribe-cpp": "0.6.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.12.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}
