@@ -67,8 +67,18 @@ const SYMBOL_KEYS = new Set("`-=[]\\;',./!@#$%^&*()_+|~{}:<>?".split(""));
 
 type ModelEntry = { repo: string; file: string; sha256: string; bytes: number };
 
-/** The fine-tune's two published files. Base v4 quants score the same (README bench). */
+/**
+ * GigaAM GGUFs that transcribe.cpp loads. `multilingual` is the base v2 model
+ * (21 languages, language-conditioned RNN-T); the other two are Russian-only
+ * fine-tunes and stay as an option. Base v4 quants score the same (README bench).
+ */
 const MODELS: Record<string, ModelEntry> = {
+  multilingual: {
+    repo: "handy-computer/gigaam-multilingual-v2-e2e-rnnt-gguf",
+    file: "gigaam-multilingual-v2-e2e-rnnt-Q8_0.gguf",
+    sha256: "7918692c4479aef98a73df426df7d0487919676880f5ce667d8c484413cfaf03",
+    bytes: 827_548_800,
+  },
   dev: {
     repo: "alesha-pro/GigaAM-Dev-GGUF",
     file: "GigaAM-Dev-Q8_0.gguf",
@@ -93,7 +103,7 @@ type Config = {
 };
 
 const DEFAULTS: Config = {
-  model: "dev",
+  model: "multilingual",
   modelsDir: "~/.cache/pi-voice-models",
   shortcut: "ctrl+q",
 };
@@ -726,8 +736,9 @@ export default function piVoiceRu(pi: ExtensionAPI): void {
     description: "Показать или переключить модель диктовки",
     handler: async (args, ctx) => {
       const key = args.trim();
+      const width = Math.max(...Object.keys(MODELS).map((name) => name.length));
       const list = Object.entries(MODELS)
-        .map(([name, entry]) => `${name === config.model ? "*" : " "} ${name.padEnd(8)} ${entry.file}`)
+        .map(([name, entry]) => `${name === config.model ? "*" : " "} ${name.padEnd(width)} ${entry.file}`)
         .join("\n");
 
       if (!key) {

@@ -1,6 +1,6 @@
 {
   "name": "pi-voice-ru",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Диктовка для pi: ввод на русском с учётом IT-терминов",
   "repository": {
     "type": "git",
