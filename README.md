@@ -43,12 +43,12 @@ pi install git:github.com/recoilme/pi-voice-ru
 
 `model` — ключ из таблицы ниже, имя `.gguf` внутри `modelsDir` или абсолютный путь. `device` — id входного устройства, по умолчанию системный микрофон. `shortcut` — кнопка диктовки в синтаксисе `docs/keybindings.md`; меняется в `/voice-setup`, руками в файле — через `/reload`.
 
-| ключ      | файл                       | sha256      | размер  |
-| --------- | -------------------------- | ----------- | ------- |
-| `dev`     | `GigaAM-Dev-Q8_0.gguf`     | `058bf20a…` | 243 МБ  |
-| `dev-10k` | `GigaAM-Dev-10K-Q8_0.gguf` | `357dd506…` | 243 МБ  |
+| ключ      | файл на Hugging Face                                                                                                      | sha256      | размер |
+| --------- | ------------------------------------------------------------------------------------------------------------------------- | ----------- | ------ |
+| `dev`     | [GigaAM-Dev-Q8_0.gguf](https://huggingface.co/alesha-pro/GigaAM-Dev-GGUF/blob/main/GigaAM-Dev-Q8_0.gguf)                 | `058bf20a…` | 243 МБ |
+| `dev-10k` | [GigaAM-Dev-10K-Q8_0.gguf](https://huggingface.co/alesha-pro/GigaAM-Dev-GGUF/blob/main/GigaAM-Dev-10K-Q8_0.gguf)         | `357dd506…` | 243 МБ |
 
-Оба — файнтюны [alesha-pro/GigaAM-Dev-GGUF](https://huggingface.co/alesha-pro/GigaAM-Dev-GGUF) поверх GigaAM v4.
+Оба — файнтюны [alesha-pro/GigaAM-Dev-GGUF](https://huggingface.co/alesha-pro/GigaAM-Dev-GGUF) поверх [GigaAM v4](https://huggingface.co/ai-sage/GigaAM-v4).
 
 ## Скорость и качество
 
